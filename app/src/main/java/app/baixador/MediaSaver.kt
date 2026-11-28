@@ -11,7 +11,7 @@ import java.io.IOException
 
 /** Copia o arquivo baixado para a galeria (vídeo e GIF) ou para Músicas (áudio). */
 object MediaSaver {
-    private const val FOLDER = "Baixador"
+    private const val FOLDER = "InBaixador"
 
     fun save(context: Context, file: File, mode: Mode): Uri {
         val ext = file.extension.lowercase()

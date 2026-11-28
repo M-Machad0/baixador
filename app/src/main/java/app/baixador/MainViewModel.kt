@@ -125,9 +125,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     MediaSaver.save(ctx, file, s.mode)
                 }
                 val where = when (s.mode) {
-                    Mode.AUDIO -> "Salvo em Música/Baixador"
-                    Mode.GIF -> "GIF salvo na galeria (Imagens/Baixador)"
-                    Mode.VIDEO -> "Vídeo salvo na galeria (Filmes/Baixador)"
+                    Mode.AUDIO -> "Salvo em Música/InBaixador"
+                    Mode.GIF -> "GIF salvo na galeria (Imagens/InBaixador)"
+                    Mode.VIDEO -> "Vídeo salvo na galeria (Filmes/InBaixador)"
                 }
                 _state.update { it.copy(message = where, savedUri = uri) }
             } catch (e: YoutubeDL.CanceledException) {

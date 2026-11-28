@@ -27,19 +27,19 @@ jobs:
           ./gradlew assembleRelease --no-daemon --stacktrace
 
       - name: Renomear APK
-        run: cp app/build/outputs/apk/release/app-release.apk Baixador-v${{ github.run_number }}.apk
+        run: cp app/build/outputs/apk/release/app-release.apk InBaixador-v${{ github.run_number }}.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Baixador-v${{ github.run_number }}
-          path: Baixador-v${{ github.run_number }}.apk
+          name: InBaixador-v${{ github.run_number }}
+          path: InBaixador-v${{ github.run_number }}.apk
 
       # Uma "release" por build: dá para baixar o APK direto pelo navegador do celular.
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
-          name: Baixador v${{ github.run_number }}
-          files: Baixador-v${{ github.run_number }}.apk
+          name: InBaixador v${{ github.run_number }}
+          files: InBaixador-v${{ github.run_number }}.apk
           body: |
             APK para Android (arm64: S24 Ultra, S25 Ultra e similares).
-            Baixe o arquivo **Baixador-v${{ github.run_number }}.apk** abaixo e abra no celular para instalar.
+            Baixe o arquivo **InBaixador-v${{ github.run_number }}.apk** abaixo e abra no celular para instalar.
